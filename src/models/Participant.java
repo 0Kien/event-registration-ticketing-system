@@ -2,11 +2,11 @@ package models;
 
 public class Participant {
 
-   final String participantId;
-   String fullName;
-   String course;
-   int yearLevel;
-   String email;
+   private final String participantId;
+   private String fullName;
+   private String course;
+   private int yearLevel;
+   private String email;
 
    public Participant(String participantId, String fullName, String course, int yearLevel, String email) {
       this.participantId = participantId;
@@ -34,5 +34,21 @@ public class Participant {
    
    public String getEmail() { 
       return email; 
+   }
+   
+   public void setFullName(String fullName) { 
+      this.fullName = fullName; 
+   }
+   
+   public void setCourse(String course) { 
+      this.course = course; 
+   }
+   
+   public void setYearLevel(int yearLevel) { 
+      this.yearLevel = yearLevel; 
+   }
+   
+   public void setEmail(String email) { 
+      this.email = email; 
    }
 }
