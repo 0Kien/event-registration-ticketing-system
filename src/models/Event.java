@@ -24,4 +24,33 @@ public class Event {
       this.venue = venue;
       this.maxCapacity = maxCapacity;
    }
+   
+   public String getEventId() { 
+      return eventId; 
+   }
+   
+   public String getName() { 
+      return name; 
+   }
+   
+   public String getCategory() { 
+      return category; 
+   }
+   
+   public LocalDate getDate() { 
+      return date; 
+   }
+   
+   public LocalTime getTime() { 
+      return time; 
+   }
+   
+   public String getVenue() { 
+      return venue; 
+   }
+   
+   public int getMaxCapacity() { 
+      return maxCapacity;
+   }
+
 }
