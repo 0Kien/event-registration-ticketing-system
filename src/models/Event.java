@@ -52,5 +52,34 @@ public class Event {
    public int getMaxCapacity() { 
       return maxCapacity;
    }
+   
+   public void setName(String name) { 
+      this.name = name; 
+   }
+   
+   public void setCategory(String category) { 
+      this.category = category; 
+   }
+   
+   public void setDate(LocalDate date) { 
+      this.date = date; 
+   }
+   
+   public void setTime(LocalTime time) { 
+      this.time = time; 
+   }
+   
+   public void setVenue(String venue) { 
+      this.venue = venue; 
+   }
+   
+   public void setMaxCapacity(int maxCapacity) { 
+      this.maxCapacity = maxCapacity; 
+   }
+   
+   @Override
+   public String toString() {
+      return eventId + " - " + name;
+   }
 
 }
