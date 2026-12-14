@@ -15,7 +15,7 @@ public class Event {
    private String venue;
    private int maxCapacity;
    
-   Event(String eventId, String name, String category, LocalDate date, LocalTime time, String venue, int maxCapacity) {
+   public Event(String eventId, String name, String category, LocalDate date, LocalTime time, String venue, int maxCapacity) {
       this.eventId = eventId;
       this.name = name;
       this.category = category;
