@@ -15,4 +15,24 @@ public class Participant {
       this.yearLevel = yearLevel;
       this.email = email;
    }
+   
+   public String getParticipantId() { 
+      return participantId; 
+   }
+   
+   public String getFullName() { 
+      return fullName; 
+   }
+   
+   public String getCourse() { 
+      return course; 
+   }
+   
+   public int getYearLevel() { 
+      return yearLevel; 
+   }
+   
+   public String getEmail() { 
+      return email; 
+   }
 }
