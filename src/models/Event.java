@@ -5,15 +5,15 @@ import java.time.LocalTime;
 
 public class Event {
 
-   static final String[] CATEGORIES = {"Orientation", "Workshop", "Seminar", "Social", "Competition", "Other"};
+   public static final String[] CATEGORIES = {"Orientation", "Workshop", "Seminar", "Social", "Competition", "Other"};
 
-   final String eventId;
-   String name;
-   String category;
-   LocalDate date;
-   LocalTime time;
-   String venue;
-   int maxCapacity;
+   private final String eventId;
+   private String name;
+   private String category;
+   private LocalDate date;
+   private LocalTime time;
+   private String venue;
+   private int maxCapacity;
    
    Event(String eventId, String name, String category, LocalDate date, LocalTime time, String venue, int maxCapacity) {
       this.eventId = eventId;
