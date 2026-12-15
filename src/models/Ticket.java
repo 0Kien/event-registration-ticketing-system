@@ -23,11 +23,11 @@ public class Ticket {
       return ticketNumber; 
    }
     
-   public Participant getParticipant()    { 
+   public Participant getParticipant() { 
       return participant; 
    }
    
-   public Event getEvent()                {
+   public Event getEvent() {
       return event; 
    }
    
@@ -35,11 +35,11 @@ public class Ticket {
       return registeredAt; 
    }
    
-   public TicketStatus getStatus()        { 
+   public TicketStatus getStatus() { 
       return status; 
    }
    
-   public LocalDateTime getAttendedAt()   { 
+   public LocalDateTime getAttendedAt() { 
       return attendedAt; 
    }
 
