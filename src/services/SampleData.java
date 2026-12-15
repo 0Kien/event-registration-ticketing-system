@@ -21,20 +21,20 @@ public class SampleData {
          eventManager.addEvent("EVT-004", "University Acquaintance Party", "Social", today.plusDays(21), LocalTime.of(18, 0), "School Gymnasium", 150);
          eventManager.addEvent("EVT-005", "Cybersecurity Awareness Seminar", "Seminar", today.minusDays(10), LocalTime.of(14, 0), "Room 301", 40); 
 
-         String[][] p = { {"2026-0001", "Maria Santos",       "BSCS", "1", "maria.santos@student.example.edu"},
-                          {"2026-0002", "Juan Dela Cruz",     "BSIT", "2", "juan.delacruz@student.example.edu"},
-                          {"2026-0003", "Angela Reyes",       "BSCS", "3", "angela.reyes@student.example.edu"},
-                          {"2026-0004", "Mark Villanueva",    "BSIS", "1", "mark.villanueva@student.example.edu"},
-                          {"2026-0005", "Kristine Flores",    "BSCS", "2", "kristine.flores@student.example.edu"},
-                          {"2026-0006", "Paolo Mendoza",      "BSIT", "4", "paolo.mendoza@student.example.edu"},
-                          {"2026-0007", "Bianca Torres",      "BSCS", "1", "bianca.torres@student.example.edu"},
-                          {"2026-0008", "Rafael Navarro",     "BSIT", "3", "rafael.navarro@student.example.edu"},
-                          {"2026-0009", "Camille Ramos",      "BSIS", "2", "camille.ramos@student.example.edu"},
-                          {"2026-0010", "Joshua Bautista",    "BSCS", "4", "joshua.bautista@student.example.edu"},
-                          {"2026-0011", "Denise Aquino",      "BSIT", "1", "denise.aquino@student.example.edu"},
-                          {"2026-0012", "Miguel Garcia",      "BSCS", "2", "miguel.garcia@student.example.edu"},
-                          {"2026-0013", "Trisha Domingo",     "BSIS", "3", "trisha.domingo@student.example.edu"},
-                          {"2026-0014", "Carlo Lim",          "BSIT", "2", "carlo.lim@student.example.edu"}
+         String[][] p = { {"2026-0001", "Maria Santos", "BSCS", "1", "maria.santos@student.example.edu"},
+                          {"2026-0002", "Juan Dela Cruz", "BSIT", "2", "juan.delacruz@student.example.edu"},
+                          {"2026-0003", "Angela Reyes", "BSCS", "3", "angela.reyes@student.example.edu"},
+                          {"2026-0004", "Mark Villanueva", "BSIS", "1", "mark.villanueva@student.example.edu"},
+                          {"2026-0005", "Kristine Flores", "BSCS", "2", "kristine.flores@student.example.edu"},
+                          {"2026-0006", "Paolo Mendoza", "BSIT", "4", "paolo.mendoza@student.example.edu"},
+                          {"2026-0007", "Bianca Torres", "BSCS", "1", "bianca.torres@student.example.edu"},
+                          {"2026-0008", "Rafael Navarro", "BSIT", "3", "rafael.navarro@student.example.edu"},
+                          {"2026-0009", "Camille Ramos", "BSIS", "2", "camille.ramos@student.example.edu"},
+                          {"2026-0010", "Joshua Bautista", "BSCS", "4", "joshua.bautista@student.example.edu"},
+                          {"2026-0011", "Denise Aquino", "BSIT", "1", "denise.aquino@student.example.edu"},
+                          {"2026-0012", "Miguel Garcia", "BSCS", "2", "miguel.garcia@student.example.edu"},
+                          {"2026-0013", "Trisha Domingo", "BSIS", "3", "trisha.domingo@student.example.edu"},
+                          {"2026-0014", "Carlo Lim", "BSIT", "2", "carlo.lim@student.example.edu"}
          };
 
          register(registrationManager, "EVT-001", p, 0, 8);
