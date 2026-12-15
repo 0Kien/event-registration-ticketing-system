@@ -15,11 +15,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
-/**
- * Handles registrations (tickets), attendance, and all statistics.
- * Remaining slots are CALCULATED (capacity - active tickets) instead of stored,
- * so cancelling a ticket automatically restores a slot.
- */
 public class RegistrationManager {
 
     private final EventManager eventManager;
@@ -31,7 +26,6 @@ public class RegistrationManager {
         this.eventManager = eventManager;
     }
 
-    // ================= REGISTRATION =================
 
     public Ticket registerParticipant(String eventId, String participantId, String fullName,
                                       String course, int yearLevel, String email)
@@ -71,7 +65,6 @@ public class RegistrationManager {
         return ticket;
     }
 
-    /** Edits the participant details tied to a ticket. Cancelled tickets cannot be edited. */
     public void updateRegistration(String ticketNumber, String fullName, String course,
                                    int yearLevel, String email) throws EventEaseException {
         Ticket ticket = findTicket(ticketNumber);
@@ -101,7 +94,6 @@ public class RegistrationManager {
         ticket.cancel();   // slot is restored automatically (see getRemainingSlots)
     }
 
-    // ================= ATTENDANCE =================
 
     public Ticket markAttended(String ticketNumber) throws EventEaseException {
         Ticket ticket = findTicket(ticketNumber);
@@ -117,9 +109,6 @@ public class RegistrationManager {
         return ticket;
     }
 
-    // ================= EVENT RULES THAT NEED REGISTRATION DATA =================
-
-    /** Use this (not EventManager.updateEvent) so capacity can't drop below current registrations. */
     public void updateEvent(String eventId, String name, String category, LocalDate date,
                             LocalTime time, String venue, int maxCapacity) throws EventEaseException {
         int active = countActiveRegistrations(eventId);
@@ -130,7 +119,6 @@ public class RegistrationManager {
         eventManager.updateEvent(eventId, name, category, date, time, venue, maxCapacity);
     }
 
-    /** Use this (not EventManager.removeEvent) so events with active registrations are protected. */
     public void deleteEvent(String eventId) throws EventEaseException {
         Event event = eventManager.findById(eventId);
         int active = countActiveRegistrations(event.getEventId());
@@ -138,7 +126,6 @@ public class RegistrationManager {
             throw new InvalidOperationException("\"" + event.getName() + "\" has " + active
                 + " active registration(s). Cancel them first.");
         }
-        // Remove leftover cancelled tickets of this event (loop backwards when removing)
         for (int i = tickets.size() - 1; i >= 0; i--) {
             if (tickets.get(i).getEvent() == event) {
                 tickets.remove(i);
@@ -147,7 +134,6 @@ public class RegistrationManager {
         eventManager.removeEvent(event.getEventId());
     }
 
-    // ================= LOOKUPS =================
 
     public Ticket findTicket(String ticketNumber) throws RecordNotFoundException {
         String key = ticketNumber == null ? "" : ticketNumber.trim();
@@ -163,7 +149,6 @@ public class RegistrationManager {
         return new ArrayList<>(tickets);
     }
 
-    /** Search by ticket number, participant name, participant ID, or event name. */
     public ArrayList<Ticket> searchTickets(String keyword) {
         ArrayList<Ticket> results = new ArrayList<>();
         String key = keyword == null ? "" : keyword.trim().toLowerCase();
@@ -194,8 +179,6 @@ public class RegistrationManager {
         return new ArrayList<>(participants);
     }
 
-    // ================= STATISTICS =================
-
     public int countActiveRegistrations(String eventId) {
         return getTicketsForEvent(eventId, false).size();
     }
@@ -215,7 +198,6 @@ public class RegistrationManager {
         return event.getMaxCapacity() - countActiveRegistrations(event.getEventId());
     }
 
-    /** Attended / active registrations x 100. Returns 0 if nobody registered. */
     public double getAttendancePercentage(String eventId) {
         int active = countActiveRegistrations(eventId);
         if (active == 0) return 0.0;
@@ -252,14 +234,11 @@ public class RegistrationManager {
         return getTotalAttended() * 100.0 / active;
     }
 
-    /** "Past", "Full" or "Open" - used by the GUI for colour-coded status labels. */
     public String getEventStatus(Event event) {
         if (event.getDate().isBefore(LocalDate.now())) return "Past";
         if (getRemainingSlots(event) <= 0) return "Full";
         return "Open";
     }
-
-    // ================= PRIVATE HELPERS =================
 
     private String generateTicketNumber() {
         ticketCounter++;
